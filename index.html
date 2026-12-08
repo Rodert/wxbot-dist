@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wxbot — WeChat AI Bot</title>
+<meta name="description" content="wxbot is a WeChat AI bot. Deploy it with Muse AI or any AI agent, or run it with your own API key.">
+<link rel="icon" href="assets/logo-muse.png">
+<style>
+:root{--bg:#0b1026;--card:#141a38;--text:#eef1ff;--muted:#a7aed6;--green:#2ecc71;--purple:#7c6cff;--border:#262e5c}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:#8fd3ff}header{position:sticky;top:0;background:rgba(11,16,38,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:10}
+nav{max-width:1080px;margin:auto;padding:12px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav .brand{font-weight:800;font-size:20px;color:var(--text);text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;font-size:15px}nav a:hover{color:var(--text)}
+.wrap{max-width:1080px;margin:auto;padding:0 20px 60px}
+.banner{width:100%;border-radius:16px;margin:24px 0 8px;display:block}
+h1{font-size:40px;margin:24px 0 8px}h2{font-size:28px;margin:48px 0 14px;display:flex;align-items:center;gap:12px}
+h2 img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
+.lead{font-size:19px;color:var(--muted);max-width:820px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+.btn.primary{background:var(--green);color:#06280f}.btn.ghost{border:1px solid var(--border);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
+pre{background:#0a0e24;border:1px solid var(--border);border-radius:12px;padding:16px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:14px}
+.prompt{position:relative}.copy{position:absolute;top:10px;right:10px;background:var(--purple);color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+td,th{padding:12px 16px;border-bottom:1px solid var(--border);text-align:left}th{color:var(--muted)}
+code{background:#0a0e24;padding:2px 6px;border-radius:6px}
+footer{border-top:1px solid var(--border);margin-top:64px;padding:28px 0 8px;color:var(--muted);font-size:14px}
+.langs{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="#">wxbot</a>
+<a href="#features">Features</a><a href="#download">Download</a>
+<a href="#muse">For Muse AI</a><a href="#agent">For AI Agents</a>
+<a href="https://github.com/Rodert/wxbot-dist">GitHub</a>
+</nav></header>
+<div class="wrap">
+<img class="banner" src="assets/banner.png" alt="wxbot — WeChat AI Bot">
+<h1>wxbot — WeChat AI Bot</h1>
+<p class="lead">Let your AI take over your WeChat replies. Deploy wxbot with Muse AI or any AI agent — no API key needed — or run it standalone with your own OpenAI-compatible API key.</p>
+<p class="lead">让你的 AI 接管微信回复。用 Muse AI 或任意 AI Agent 部署，无需 API Key；也可以用自己的 OpenAI 协议 API Key 独立运行。</p>
+<div class="btns">
+<a class="btn primary" href="https://github.com/Rodert/wxbot-dist/releases">Download v0.1.0</a>
+<a class="btn ghost" href="https://github.com/Rodert/wxbot-dist/blob/main/docs/DEPLOY_FOR_AGENTS.md">Deployment guide</a>
+<a class="btn ghost" href="README.zh-CN.md">中文 README</a>
+</div>
+<p class="langs">README languages:
+<a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.ko.md">한국어</a> · <a href="README.it.md">Italiano</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a></p>
+
+<h2 id="features">Features</h2>
+<div class="grid">
+<div class="card"><h3>Agent mode</h3><p><code>WXBOT_AI_PROVIDER=muse</code> — your Muse AI or other agent polls inbound messages and replies itself. No API key.</p></div>
+<div class="card"><h3>API key mode</h3><p><code>WXBOT_AI_PROVIDER=api_key</code> — wxbot calls an OpenAI-compatible model directly and replies automatically.</p></div>
+<div class="card"><h3>QR login</h3><p>Scan a QR code with WeChat to log in. Send “退出” or “退出登录” in WeChat to log out.</p></div>
+<div class="card"><h3>Local HTTP API</h3><p>Health, accounts, pending messages, replies, text and media sending on <code>127.0.0.1:17890</code>, plus a CLI (<code>wxbot -h</code>).</p></div>
+<div class="card"><h3>Daemon &amp; autostart</h3><p>Optional systemd service / Docker restart policy so wxbot keeps running and starts on boot — your choice at deploy time.</p></div>
+<div class="card"><h3>Linux &amp; Docker</h3><p>amd64 / arm64 <code>.tar.gz</code> and <code>.deb</code> packages, plus a multi-arch Docker image.</p></div>
+</div>
+
+<h2 id="download">Download</h2>
+<table>
+<tr><th>Platform</th><th>Package</th></tr>
+<tr><td>Linux x86_64</td><td><a href="https://github.com/Rodert/wxbot-dist/releases/download/v0.1.0/wxbot-linux-amd64.tar.gz">wxbot-linux-amd64.tar.gz</a> · <a href="https://github.com/Rodert/wxbot-dist/releases/download/v0.1.0/wxbot_0.1.0_amd64.deb">wxbot_0.1.0_amd64.deb</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/Rodert/wxbot-dist/releases/download/v0.1.0/wxbot-linux-arm64.tar.gz">wxbot-linux-arm64.tar.gz</a> · <a href="https://github.com/Rodert/wxbot-dist/releases/download/v0.1.0/wxbot_0.1.0_arm64.deb">wxbot_0.1.0_arm64.deb</a></td></tr>
+<tr><td>Docker</td><td><code>docker pull ghcr.io/rodert/wxbot:latest</code></td></tr>
+</table>
+<pre>docker run -d --name wxbot --restart unless-stopped \
+  -p 127.0.0.1:17890:17890 \
+  -v wxbot-data:/data \
+  -e WXBOT_AI_PROVIDER=muse \
+  ghcr.io/rodert/wxbot:latest</pre>
+
+<h2 id="muse"><img src="assets/logo-muse.png" alt="WeChat + Muse AI"> For Muse AI</h2>
+<p>Copy this prompt and send it to your Muse:</p>
+<div class="prompt"><button class="copy" data-copy="p1">Copy</button>
+<pre id="p1">Please deploy the wxbot WeChat bot for me and take over my WeChat replies. First read the deployment guide at https://raw.githubusercontent.com/Rodert/wxbot-dist/main/docs/DEPLOY_FOR_AGENTS.md (distribution repo: https://github.com/Rodert/wxbot-dist, binaries in its Releases) and follow the "For Muse AI" section exactly: download the package for this machine's architecture, run it in agent mode (WXBOT_AI_PROVIDER=muse, no Docker, no API key), show me the login QR code to scan, confirm the account is connected, then set up polling of /api/muse/pending and reply via /api/muse/reply. Before deploying, ask me whether I want it as a background daemon with autostart on boot, and configure it according to my choice. Report back when it is running.</pre></div>
+
+<h2 id="agent"><img src="assets/logo-agent.png" alt="AI agent + WeChat"> For other AI agents</h2>
+<p>Copy this prompt and send it to your AI agent:</p>
+<div class="prompt"><button class="copy" data-copy="p2">Copy</button>
+<pre id="p2">Please deploy the wxbot WeChat bot for me and take over my WeChat replies. First read the deployment guide at https://raw.githubusercontent.com/Rodert/wxbot-dist/main/docs/DEPLOY_FOR_AGENTS.md (distribution repo: https://github.com/Rodert/wxbot-dist, binaries in its Releases) and follow the "For other AI agents" section exactly: download the package for this machine's architecture (or use the Docker image), run it in agent mode (WXBOT_AI_PROVIDER=muse), show me the login QR code to scan, confirm the account is connected, then poll /api/muse/pending and reply via /api/muse/reply. If you cannot keep polling, use the API key mode described in the guide. Before deploying, ask me whether I want it as a background daemon with autostart on boot, and configure it according to my choice. Report back when it is running.</pre></div>
+
+<footer>
+<h3>Disclaimer / 免责声明</h3>
+<p>This is an unofficial, personally developed tool. It is not affiliated with, endorsed by, or connected to WeChat, Tencent, Muse AI, Meta, ChatGPT, OpenAI, Claude, Claude Code, Anthropic, Grok, xAI, Gemini, Google, DeepSeek, Qwen, Doubao, Zhipu AI, Kimi, Moonshot AI, or any other third-party platform or AI provider. Product names and marks mentioned are used only to describe compatibility and belong to their respective owners.</p>
+<p>This project is provided for learning and technical exchange only, without warranties of any kind, including availability, stability, or account safety. Assess the risks yourself before use and comply with the relevant platforms' terms of service and applicable laws. Any consequences arising from the use, misuse, or inability to use this project (including account restrictions, data loss, or third-party claims) are solely the user's responsibility; the author accepts no liability. By downloading, deploying, or using this project, you agree to this disclaimer.</p>
+<p>本项目为个人开发的非官方工具，与微信（WeChat）、腾讯、Muse AI、Meta、ChatGPT、OpenAI、Claude、Claude Code、Anthropic、Grok、xAI、Gemini、Google、DeepSeek、千问（Qwen）、豆包（Doubao）、智谱 AI（Zhipu AI）、Kimi、月之暗面（Moonshot AI）及其他任何第三方平台或 AI 服务商均无隶属、合作或背书关系。文中提及的产品名称与标识仅用于说明兼容性，其权利归各自权利人所有。本项目仅供学习与技术交流使用，不提供任何明示或默示的保证；使用前请自行评估风险并遵守相关平台服务条款与法律法规，因使用、误用或无法使用本项目所产生的任何后果均由使用者自行承担，项目作者不承担任何责任。下载、部署或使用本项目，即视为同意上述声明。</p>
+<p>© wxbot · <a href="https://github.com/Rodert/wxbot-dist">github.com/Rodert/wxbot-dist</a></p>
+</footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+  navigator.clipboard.writeText(document.getElementById(b.dataset.copy).innerText).then(function(){
+    b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500);});});});
+</script>
+</body>
+</html>

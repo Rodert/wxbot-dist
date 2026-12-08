@@ -38,7 +38,7 @@ docker run -d --name wxbot --restart unless-stopped \
 把下面这段话直接发给你的 Muse：
 
 ```text
-请帮我部署 wxbot 微信机器人，并接管我的微信回复。先阅读部署说明 https://raw.githubusercontent.com/Rodert/wxbot-dist/main/docs/DEPLOY_FOR_AGENTS.md （产物仓库 https://github.com/Rodert/wxbot-dist ，产物包在其 Releases 里），然后严格按其中「写给 Muse AI 的」一节操作：按本机架构下载产物包，以 Agent 版模式运行（WXBOT_AI_PROVIDER=muse，不用 Docker、不用 API Key），把登录二维码发给我扫码，确认账号 connected 后，建立 /api/muse/pending 轮询监听并通过 /api/muse/reply 回复。部署完成后向我汇报。
+请帮我部署 wxbot 微信机器人，并接管我的微信回复。先阅读部署说明 https://raw.githubusercontent.com/Rodert/wxbot-dist/main/docs/DEPLOY_FOR_AGENTS.md （产物仓库 https://github.com/Rodert/wxbot-dist ，产物包在其 Releases 里），然后严格按其中「写给 Muse AI 的」一节操作：按本机架构下载产物包，以 Agent 版模式运行（WXBOT_AI_PROVIDER=muse，不用 Docker、不用 API Key），把登录二维码发给我扫码，确认账号 connected 后，建立 /api/muse/pending 轮询监听并通过 /api/muse/reply 回复。部署前先问我是否要设为守护进程并开机自启，按我的选择配置。部署完成后向我汇报。
 ```
 
 ### <img src="assets/logo-agent.png" width="56" alt="AI agent + WeChat"> 写给其他 AI Agent 的
@@ -46,7 +46,7 @@ docker run -d --name wxbot --restart unless-stopped \
 如果你使用的是其他 AI Agent（能执行命令、访问本地 HTTP 接口的智能体），把下面这段发给它：
 
 ```text
-请帮我部署 wxbot 微信机器人，并接管我的微信回复。先阅读部署说明 https://raw.githubusercontent.com/Rodert/wxbot-dist/main/docs/DEPLOY_FOR_AGENTS.md （产物仓库 https://github.com/Rodert/wxbot-dist ，产物包在其 Releases 里），然后严格按其中「写给其他 AI Agent 的」一节操作：按本机架构下载产物包（或用 Docker 镜像），以 Agent 版模式运行（WXBOT_AI_PROVIDER=muse），把登录二维码发给我扫码，确认账号 connected 后，轮询 /api/muse/pending 并通过 /api/muse/reply 回复；如果你无法持续轮询，按说明改用 API Key 版。部署完成后向我汇报。
+请帮我部署 wxbot 微信机器人，并接管我的微信回复。先阅读部署说明 https://raw.githubusercontent.com/Rodert/wxbot-dist/main/docs/DEPLOY_FOR_AGENTS.md （产物仓库 https://github.com/Rodert/wxbot-dist ，产物包在其 Releases 里），然后严格按其中「写给其他 AI Agent 的」一节操作：按本机架构下载产物包（或用 Docker 镜像），以 Agent 版模式运行（WXBOT_AI_PROVIDER=muse），把登录二维码发给我扫码，确认账号 connected 后，轮询 /api/muse/pending 并通过 /api/muse/reply 回复；如果你无法持续轮询，按说明改用 API Key 版。部署前先问我是否要设为守护进程并开机自启，按我的选择配置。部署完成后向我汇报。
 ```
 
 ## 免责声明

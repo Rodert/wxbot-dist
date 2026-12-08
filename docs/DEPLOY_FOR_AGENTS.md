@@ -100,6 +100,31 @@ Same as the Muse section, with these differences:
   `WXBOT_AI_PROVIDER=api_key` plus `WXBOT_AI_BASE_URL`, `WXBOT_AI_API_KEY`
   and optionally `WXBOT_AI_TEXT_MODEL`; wxbot then replies on its own.
 
+## Optional: run as a daemon with autostart
+
+Ask the user first whether they want wxbot to keep running as a background
+daemon that starts automatically on boot, or only run for the current session.
+Do not enable autostart without their agreement.
+
+If they agree, pick what the environment supports:
+
+- **systemd (Linux server / .deb package)**: the `.deb` already installs
+  `wxbot.service`. Set `WXBOT_AI_PROVIDER=muse` in `/etc/wxbot/wxbot.env`, then
+  `sudo systemctl enable --now wxbot` and verify with
+  `systemctl is-enabled wxbot`, `systemctl is-active wxbot` and
+  `GET /health/live`. For a manual binary install, write a unit with
+  `ExecStart=<path>/wxbot serve`, the same environment variables as the manual
+  start command, `Restart=on-failure`, and `WantedBy=multi-user.target`.
+- **Docker**: use `--restart unless-stopped` (already in the example above).
+- **Muse / no systemd**: keep the process in a persistent background session
+  and set up the environment's own autostart/hook mechanism if available;
+  tell the user if autostart cannot survive a machine restart.
+
+After enabling, restart the service once and confirm the account returns to
+`connected` without scanning the QR code again (state dir must stay the same).
+Tell the user how to stop it (`systemctl stop wxbot` /
+`docker stop wxbot`).
+
 ## API reference (local, no auth)
 
 | Method | Path | Purpose |
@@ -221,6 +246,27 @@ Muse 环境通常跑不了 Docker 容器，用原生 Linux 二进制：
 - 无法持续轮询时改用 API Key 版：`WXBOT_AI_PROVIDER=api_key` 并配置
   `WXBOT_AI_BASE_URL`、`WXBOT_AI_API_KEY`（可选 `WXBOT_AI_TEXT_MODEL`），
   wxbot 会自行回复。
+
+## 可选：守护进程与开机自启
+
+先问用户：是否要让 wxbot 作为后台守护进程常驻并开机自启，还是只在本次会话
+运行。未经用户同意不要开启自启。
+
+用户同意后，按环境能力选择：
+
+- **systemd（Linux 服务器 / .deb 包）**：`.deb` 已自带 `wxbot.service`。
+  在 `/etc/wxbot/wxbot.env` 里设置 `WXBOT_AI_PROVIDER=muse`，然后
+  `sudo systemctl enable --now wxbot`，并用 `systemctl is-enabled wxbot`、
+  `systemctl is-active wxbot` 和 `GET /health/live` 验证。手动二进制安装时，
+  自行写 unit：`ExecStart=<路径>/wxbot serve`、与手动启动相同的环境变量、
+  `Restart=on-failure`、`WantedBy=multi-user.target`。
+- **Docker**：使用 `--restart unless-stopped`（上面示例已包含）。
+- **Muse / 无 systemd 环境**：把进程放在持久化后台会话里运行；环境支持
+  自启/hook 机制时再配置，并明确告诉用户自启能否在机器重启后恢复。
+
+开启后重启一次服务，确认账号无需重新扫码即可恢复 `connected`（状态目录
+必须保持不变）。同时告诉用户如何停止（`systemctl stop wxbot` /
+`docker stop wxbot`）。
 
 ## API 一览（本地接口，无鉴权）
 
