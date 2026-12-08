@@ -48,3 +48,11 @@ Nếu bạn dùng AI agent khác, hãy gửi nội dung này:
 ```text
 Please deploy the wxbot WeChat bot for me and take over my WeChat replies. First read the deployment guide at https://raw.githubusercontent.com/Rodert/wxbot-dist/main/docs/DEPLOY_FOR_AGENTS.md (distribution repo: https://github.com/Rodert/wxbot-dist, binaries in its Releases) and follow the "For other AI agents" section exactly: download the package for this machine's architecture (or use the Docker image), run it in agent mode (WXBOT_AI_PROVIDER=muse), show me the login QR code to scan, confirm the account is connected, then poll /api/muse/pending and reply via /api/muse/reply. If you cannot keep polling, use the API key mode described in the guide. Report back when it is running.
 ```
+
+## Tuyên bố miễn trừ
+
+Đây là công cụ không chính thức do cá nhân phát triển. Nó không liên kết, được chứng thực hay liên quan đến WeChat, Tencent, Muse AI, Meta, ChatGPT, OpenAI, Claude, Claude Code, Anthropic, Grok, xAI, Gemini, Google, DeepSeek, Qwen, Doubao, Zhipu AI, Kimi, Moonshot AI hay bất kỳ nền tảng hoặc nhà cung cấp AI bên thứ ba nào khác. Tên sản phẩm và nhãn hiệu được nhắc tới chỉ để mô tả tính tương thích và thuộc về chủ sở hữu của chúng.
+
+Dự án này chỉ phục vụ học tập và trao đổi kỹ thuật, không kèm bất kỳ bảo đảm nào, bao gồm tính khả dụng, ổn định hay an toàn tài khoản. Hãy tự đánh giá rủi ro và tuân thủ điều khoản dịch vụ của các nền tảng cùng luật áp dụng. Mọi hậu quả từ việc sử dụng, lạm dụng hoặc không thể sử dụng (bao gồm hạn chế tài khoản, mất dữ liệu hoặc khiếu nại của bên thứ ba) thuộc trách nhiệm duy nhất của người dùng; tác giả không chịu trách nhiệm.
+
+Bằng cách tải xuống, triển khai hoặc sử dụng dự án này, bạn đồng ý với tuyên bố miễn trừ này.

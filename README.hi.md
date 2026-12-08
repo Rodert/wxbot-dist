@@ -48,3 +48,11 @@ Please deploy the wxbot WeChat bot for me and take over my WeChat replies. First
 ```text
 Please deploy the wxbot WeChat bot for me and take over my WeChat replies. First read the deployment guide at https://raw.githubusercontent.com/Rodert/wxbot-dist/main/docs/DEPLOY_FOR_AGENTS.md (distribution repo: https://github.com/Rodert/wxbot-dist, binaries in its Releases) and follow the "For other AI agents" section exactly: download the package for this machine's architecture (or use the Docker image), run it in agent mode (WXBOT_AI_PROVIDER=muse), show me the login QR code to scan, confirm the account is connected, then poll /api/muse/pending and reply via /api/muse/reply. If you cannot keep polling, use the API key mode described in the guide. Report back when it is running.
 ```
+
+## अस्वीकरण
+
+यह व्यक्तिगत रूप से विकसित एक अनौपचारिक उपकरण है। यह WeChat, Tencent, Muse AI, Meta, ChatGPT, OpenAI, Claude, Claude Code, Anthropic, Grok, xAI, Gemini, Google, DeepSeek, Qwen, Doubao, Zhipu AI, Kimi, Moonshot AI या किसी अन्य तृतीय-पक्ष प्लेटफ़ॉर्म या AI प्रदाता से संबद्ध, समर्थित या जुड़ा नहीं है। उल्लिखित उत्पाद नाम और चिह्न केवल संगतता बताने के लिए हैं और उनके स्वामियों के हैं।
+
+यह परियोजना केवल सीखने और तकनीकी आदान-प्रदान के लिए है, उपलब्धता, स्थिरता या खाता सुरक्षा सहित किसी भी प्रकार की गारंटी के बिना। उपयोग से पहले जोखिम स्वयं आँकें और प्लेटफ़ॉर्म की सेवा शर्तों व लागू कानूनों का पालन करें। उपयोग, दुरुपयोग या उपयोग न कर पाने के सभी परिणाम (खाता प्रतिबंध, डेटा हानि या तृतीय-पक्ष दावे सहित) केवल उपयोगकर्ता की ज़िम्मेदारी हैं; लेखक कोई दायित्व नहीं लेता।
+
+इस परियोजना को डाउनलोड, परिनियोजित या उपयोग करके आप इस अस्वीकरण से सहमत होते हैं।

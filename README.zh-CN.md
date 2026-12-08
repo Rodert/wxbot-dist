@@ -48,3 +48,11 @@ docker run -d --name wxbot --restart unless-stopped \
 ```text
 请帮我部署 wxbot 微信机器人，并接管我的微信回复。先阅读部署说明 https://raw.githubusercontent.com/Rodert/wxbot-dist/main/docs/DEPLOY_FOR_AGENTS.md （产物仓库 https://github.com/Rodert/wxbot-dist ，产物包在其 Releases 里），然后严格按其中「写给其他 AI Agent 的」一节操作：按本机架构下载产物包（或用 Docker 镜像），以 Agent 版模式运行（WXBOT_AI_PROVIDER=muse），把登录二维码发给我扫码，确认账号 connected 后，轮询 /api/muse/pending 并通过 /api/muse/reply 回复；如果你无法持续轮询，按说明改用 API Key 版。部署完成后向我汇报。
 ```
+
+## 免责声明
+
+本项目为个人开发的非官方工具，与微信（WeChat）、腾讯、Muse AI、Meta、ChatGPT、OpenAI、Claude、Claude Code、Anthropic、Grok、xAI、Gemini、Google、DeepSeek、千问（Qwen）、豆包（Doubao）、智谱 AI（Zhipu AI）、Kimi、月之暗面（Moonshot AI）及其他任何第三方平台或 AI 服务商均无隶属、合作或背书关系。文中提及的产品名称与标识仅用于说明兼容性，其权利归各自权利人所有。
+
+本项目仅供学习与技术交流使用，不提供任何明示或默示的保证，包括但不限于可用性、稳定性与账号安全。使用前请自行评估风险并遵守相关平台的服务条款与所在地法律法规；因使用、误用或无法使用本项目所产生的任何后果（包括但不限于账号限制、数据丢失或第三方索赔），均由使用者自行承担，项目作者不承担任何责任。
+
+下载、部署或使用本项目，即视为你已阅读并同意上述声明。
