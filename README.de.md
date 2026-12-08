@@ -1,4 +1,4 @@
-# wxbot
+<p align="center"><img src="assets/banner.png" alt="wxbot — WeChat AI Bot" width="100%"></p>
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [한국어](README.ko.md) | [Italiano](README.it.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md)
 
@@ -33,7 +33,7 @@ Neueste Pakete unter [Releases](https://github.com/Rodert/wxbot-dist/releases):
 
 ## Lassen Sie Ihre KI die Bereitstellung übernehmen
 
-### Für Muse AI
+### <img src="assets/logo-muse.png" width="56" alt="WeChat + Muse AI"> Für Muse AI
 
 Senden Sie dies an Ihr Muse:
 
@@ -41,7 +41,7 @@ Senden Sie dies an Ihr Muse:
 Please deploy the wxbot WeChat bot for me in Muse mode and take over replies. Steps: 1) Download the Linux package matching this machine from https://github.com/Rodert/wxbot-dist/releases (x86_64: wxbot-linux-amd64.tar.gz, ARM64: wxbot-linux-arm64.tar.gz); do not use Docker, run the native binary. 2) Extract it and start with `WXBOT_AI_PROVIDER=muse WXBOT_LISTEN_ADDR=127.0.0.1:17890 ./wxbot serve`; confirm `GET http://127.0.0.1:17890/health/live` returns ok. 3) Call `POST http://127.0.0.1:17890/api/accounts/login/start` to get the login QR code and show it to me to scan; then confirm via `GET /api/accounts` that the account is connected. 4) Poll `GET http://127.0.0.1:17890/api/muse/pending?after_id=<last processed message id>` for new WeChat messages, generate replies yourself, and send them back with `POST http://127.0.0.1:17890/api/muse/reply` (JSON: account_id, to_user_id, text). 5) Use `POST /api/messages/send-text` to send me WeChat reminders when tasks finish. 6) If I send “退出” or “退出登录” in WeChat, the account logs out automatically.
 ```
 
-### Für andere KI-Agenten
+### <img src="assets/logo-agent.png" width="56" alt="AI agent + WeChat"> Für andere KI-Agenten
 
 Wenn Sie einen anderen KI-Agenten nutzen, senden Sie ihm dies:
 
