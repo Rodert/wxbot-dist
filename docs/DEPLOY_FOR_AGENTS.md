@@ -150,9 +150,14 @@ CLI equivalents: `wxbot -h`, `wxbot -s`, `wxbot login`, `wxbot accounts`,
 - Keep the API bound to `127.0.0.1`; it has no authentication.
 - State (login session, messages) lives in `WXBOT_STATE_DIR` (SQLite). Back it
   up / keep it persistent, or the user must scan the QR code again.
-- Media sending can fail with CDN errors on some networks; if
-  `/api/messages/send-media` fails, tell the user and deliver the file through
-  your own channel instead of retrying forever.
+- **Media upload size limit (measured 2026-12-08)**: the iLink CDN rejects
+  larger single uploads with `cdn upload http 500` and an empty body. Tested:
+  34 KB PNG, 82 KB JPG and 619 KB JPG succeeded; 683 KB JPG, 769 KB MP4 and
+  1.28 MB JPG failed. Keep every media file **under ~600 KB** (ideally under
+  500 KB) before sending: resize/recompress images (e.g. max 1280 px, JPEG
+  quality ~80) and transcode videos to a lower bitrate/resolution. If a send
+  still returns `cdn upload http 500`, shrink the file and retry once; do not
+  retry the same file repeatedly. Text, login and polling are unaffected.
 - Do not ask the user for passwords or API keys in chat. Agent mode needs none.
 
 ---
@@ -293,6 +298,11 @@ CLI 等价命令：`wxbot -h`、`wxbot -s`、`wxbot login`、`wxbot accounts`、
 - API 只绑 `127.0.0.1`，它没有鉴权，不要暴露到公网。
 - 状态（登录会话、消息）在 `WXBOT_STATE_DIR`（SQLite）里，要持久化保存，
   否则用户需要重新扫码。
-- 媒体发送在某些网络下会因 CDN 错误失败；`/api/messages/send-media` 失败时
-  告诉用户并通过你自己的渠道交付文件，不要无限重试。
+- **媒体上传大小限制（2026-12-08 实测）**：iLink CDN 对较大的单次上传会
+  返回 `cdn upload http 500` 且响应体为空。实测：34KB PNG、82KB JPG、
+  619KB JPG 发送成功；683KB JPG、769KB MP4、1.28MB JPG 失败。发送前把
+  每个媒体文件压到 **约 600KB 以下**（最好 500KB 以下）：图片缩放/重压缩
+  （如最长边 1280px、JPEG 质量约 80），视频转码降低码率/分辨率。若仍返回
+  `cdn upload http 500`，缩小文件后重试一次，不要对同一文件反复重试。
+  文字、登录和轮询不受此影响。
 - 不要在聊天里向用户索要密码或 API Key，Agent 版不需要这些。
