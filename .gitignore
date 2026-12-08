@@ -1,0 +1,29 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local artifacts / downloads
+dist/
+*.tar.gz
+*.deb
+*.zip
+wxbot
+wxbot.exe
+
+# Runtime state and secrets
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+.env
+*.env
+proxy.env
+login-qrcode.png
+
+# Node / tooling
+node_modules/
