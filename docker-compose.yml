@@ -1,0 +1,20 @@
+services:
+  wxbot:
+    image: ghcr.io/rodert/wxbot:latest
+    container_name: wxbot
+    restart: unless-stopped
+    ports:
+      # 只绑本机；要对外提供 API 时改成 "17890:17890" 并自行加反向代理/鉴权
+      - "127.0.0.1:17890:17890"
+    volumes:
+      - wxbot-data:/data
+    environment:
+      # AI 自动回复（可选，不填也能收发消息和用 HTTP API）
+      WXBOT_AI_ENABLED: "true"
+      WXBOT_AI_BASE_URL: "https://api.chongplus.plus"
+      # WXBOT_AI_API_KEY: "sk-xxx"
+      WXBOT_AI_TEXT_MODEL: "gpt-5.4"
+      WXBOT_AI_IMAGE_MODEL: "gpt-image-2"
+
+volumes:
+  wxbot-data:
